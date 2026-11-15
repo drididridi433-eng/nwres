@@ -13,7 +13,17 @@ def afficher():
     else:
         for i in range(len(liste)):
             print(i + 1, "-", liste[i])
+def rechercher():
+    mot = input("Entrer un mot-clé : ")
+    trouve = False
 
+    for tache in liste:
+        if mot.lower() in liste.lower():
+            print("-",liste)
+            trouve = True
+
+    if trouve == False:
+        print("Aucune tâche trouvée.")
 
 choix = -1
 
