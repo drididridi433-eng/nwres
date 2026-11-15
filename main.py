@@ -23,7 +23,7 @@ def rechercher():
             trouve = True
 
     if trouve == False:
-        print("Aucune tâche trouvée.")
+        print("Cette tache ne corresond a votre recherche")
 
 choix = -1
 
