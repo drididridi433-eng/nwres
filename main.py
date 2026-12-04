@@ -1,5 +1,6 @@
 
 liste=[]
+etats = []
 def ajouter():
     titre=input("titre de la tache :")
     if titre=="":
@@ -18,7 +19,7 @@ def rechercher():
     trouve = False
 
     for tache in liste:
-        if mot.lower() in liste.lower():
+        if mot.lower() in tache.lower():
             print("-",liste)
             trouve = True
 
@@ -53,6 +54,20 @@ def supprimer():
         else:
             print("Numero de tache invalide")
 
+def marquer_comme_terminee():
+    afficher()
+    if len(liste) == 0:
+        return
+
+    num = int(input("Donner le numero de la tache : "))
+
+    if num >= 1 and num <= len(liste):
+        liste[num - 1] = liste[num - 1] + " (Terminée)"
+        print("Tache marquee comme terminee !")
+    else:
+        print("Numero de tache invalide.")
+
+
 choix = -1
 
 while choix != 0:
@@ -61,6 +76,9 @@ while choix != 0:
     print("1 - Ajouter une tâche")
     print("2 - Afficher les tâches")
     print("3 - Rechercher une tâche")
+    print("4 - modifier une tache")
+    print("5 - supprimer une tache")
+    print("6- marquer comme terminéé")
     print("0 - Quitter")
 
     choix = int(input("Votre choix : "))
@@ -73,6 +91,16 @@ while choix != 0:
 
     elif choix == 3:
         rechercher()
+    elif choix==4:
+        modifier()
+    elif choix==5:
+        supprimer()
+    elif choix==6:
+
+        marquer_comme_terminee()
+
+
+
 
     elif choix == 0:
         print("Au revoir !")
