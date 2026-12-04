@@ -25,6 +25,34 @@ def rechercher():
     if trouve == False:
         print("Cette tache ne corresond a votre recherche")
 
+def modifier():
+    afficher()
+    if len(liste) != 0:
+        numero=int(input("entrer le numero du tache a modifier:"))
+        if numero >= 1 and numero <= len(liste):
+            nouveau_titre = input("Entrer le nouveau titre : ")
+            if nouveau_titre != "":
+                liste[numero - 1] = nouveau_titre
+                print("Tache modifiee avec succes")
+            else:
+                print("Erreur le titre ne doit pas etre vide")
+        else:
+            print("Numero de tache invalide")
+
+def supprimer():
+     afficher()
+     if len(liste) != 0:
+        numero = int(input("Entrer le numero de la tache a supprimer : "))
+        if numero >= 1 and numero <= len(liste):
+            confirmation = input("Voulez-vous supprimer cette tache ? (oui/non) : ")
+            if confirmation.lower() == "oui":
+                liste.pop(numero - 1)
+                print("Tache supprimee avec succes")
+            else:
+                print("Suppression annulee")
+        else:
+            print("Numero de tache invalide")
+
 choix = -1
 
 while choix != 0:
